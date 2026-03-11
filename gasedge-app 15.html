@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"/>
+<title>GasEdge LTD</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:system-ui,-apple-system,sans-serif;background:#0a1628;color:#fff;min-height:100vh;}
+.hdr{background:linear-gradient(135deg,#0e1f3d,#1a3a6b);border-bottom:2px solid #2563eb;padding:0 16px;position:sticky;top:0;z-index:10;}
+.hdr-in{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:62px;}
+.logo{display:flex;align-items:center;gap:12px;}
+.logo-ic{width:40px;height:40px;background:#2563eb;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.logo-nm{font-weight:800;font-size:22px;}
+.logo-sb{font-size:10px;color:#3b82f6;letter-spacing:2px;text-transform:uppercase;}
+.hdr-r{display:flex;align-items:center;gap:10px;}
+.usr{font-size:11px;color:#94a3b8;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.nav{background:#0e1f3d;border-bottom:1px solid rgba(37,99,235,0.2);padding:0 16px;position:sticky;top:62px;z-index:9;}
+.nav-in{max-width:860px;margin:0 auto;display:flex;}
+.nb{background:none;border:none;border-bottom:3px solid transparent;color:#94a3b8;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.5px;padding:14px;text-transform:uppercase;}
+.nb.on{color:#3b82f6;border-bottom-color:#3b82f6;}
+.main{max-width:860px;margin:0 auto;padding:24px 16px 80px;}
+.pg{display:none;}.pg.on{display:block;}
+.card{background:rgba(255,255,255,0.04);border:1px solid rgba(37,99,235,0.2);border-radius:14px;padding:20px;margin-bottom:16px;}
+.ct{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#3b82f6;margin-bottom:16px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.f2{grid-column:1/-1;}
+@media(max-width:540px){.g2{grid-template-columns:1fr;}.f2{grid-column:1;}}
+.fld{display:flex;flex-direction:column;gap:5px;}
+.fld label{font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;}
+input,textarea,select{background:rgba(255,255,255,0.07);border:1.5px solid rgba(37,99,235,0.25);border-radius:8px;color:#fff;font-family:inherit;font-size:15px;padding:10px 13px;outline:none;width:100%;}
+input:focus,textarea:focus{border-color:#3b82f6;}
+input::placeholder,textarea::placeholder{color:rgba(148,163,184,0.5);}
+select option{background:#0e1f3d;}
+textarea{resize:vertical;min-height:75px;}
+.btn{align-items:center;border:none;border-radius:9px;cursor:pointer;display:inline-flex;font-family:inherit;font-size:13px;font-weight:700;gap:6px;justify-content:center;letter-spacing:.5px;padding:11px 18px;text-transform:uppercase;-webkit-appearance:none;}
+.btn:active{filter:brightness(.85);}
+.bb{background:#2563eb;color:#fff;}
+.bg{background:#10b981;color:#fff;}
+.br{background:#ef4444;color:#fff;}
+.by{background:#f59e0b;color:#111;}
+.bk{background:transparent;border:1.5px solid #3b82f6;color:#3b82f6;}
+.bf{width:100%;padding:14px;}
+.bs{padding:7px 12px;font-size:12px;}
+.crow{align-items:center;display:flex;gap:12px;margin-bottom:12px;}
+.crow .lb{color:#94a3b8;flex-shrink:0;font-size:13px;font-weight:600;min-width:110px;text-transform:uppercase;}
+.vrow{align-items:center;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:10px;display:flex;gap:10px;margin:12px 0;padding:12px 14px;}
+.vrow input[type=checkbox]{accent-color:#f59e0b;height:18px;width:18px;flex-shrink:0;}
+.vrow span{color:#f59e0b;font-size:14px;font-weight:600;}
+.bkdn{background:rgba(255,255,255,0.03);border:1px solid rgba(37,99,235,.2);border-radius:10px;padding:14px;margin-bottom:10px;}
+.brow{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;}
+.tbox{background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:12px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;}
+.tamt{font-size:40px;font-weight:900;font-family:monospace;}
+.tmrbox{background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.25);border-radius:12px;padding:18px;margin-bottom:18px;}
+.tmrd{font-family:monospace;font-size:54px;font-weight:900;letter-spacing:4px;text-align:center;}
+.tmri{color:#3b82f6;font-size:14px;font-weight:700;text-align:center;margin-top:6px;min-height:22px;}
+#sigCanvas{background:rgba(255,255,255,.06);border:2px dashed rgba(37,99,235,.3);border-radius:10px;cursor:crosshair;display:block;touch-action:none;width:100%;}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.pitem{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;}
+.pitem img{width:100%;height:100%;object-fit:cover;display:block;}
+.pitem .rp{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.65);border:none;border-radius:50%;color:#fff;cursor:pointer;font-size:14px;height:26px;width:26px;display:flex;align-items:center;justify-content:center;}
+.padd{align-items:center;background:rgba(255,255,255,.04);border:2px dashed rgba(37,99,235,.3);border-radius:10px;color:#94a3b8;cursor:pointer;display:flex;font-size:14px;font-weight:600;gap:8px;justify-content:center;padding:14px;width:100%;}
+.ibadge{background:rgba(37,99,235,.12);border:1px solid rgba(37,99,235,.2);border-radius:8px;color:#3b82f6;display:inline-flex;font-size:16px;font-weight:700;gap:6px;padding:6px 14px;margin-bottom:16px;}
+.eban{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.4);border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+.jcard{background:rgba(255,255,255,.04);border:1px solid rgba(37,99,235,.2);border-radius:14px;cursor:pointer;margin-bottom:12px;padding:16px 18px;}
+.jbadge{background:rgba(37,99,235,.2);border-radius:20px;color:#3b82f6;font-size:11px;font-weight:700;padding:2px 10px;}
+.drow{display:flex;gap:12px;margin-bottom:8px;}
+.dlbl{color:#94a3b8;flex-shrink:0;font-size:11px;font-weight:700;min-width:90px;text-transform:uppercase;}
+.ccard{background:rgba(255,255,255,.04);border:1px solid rgba(37,99,235,.2);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:500;align-items:center;justify-content:center;padding:16px;}
+.ov.on{display:flex;}
+.mbox{background:#0e1f3d;border:1px solid rgba(37,99,235,0.35);border-radius:18px;padding:24px;max-width:480px;width:100%;max-height:88vh;display:flex;flex-direction:column;}
+.mscr{overflow-y:auto;flex:1;}
+.pki{background:rgba(255,255,255,0.05);border:1.5px solid rgba(37,99,235,0.2);border-radius:10px;padding:14px 16px;margin-bottom:8px;cursor:pointer;}
+.pki:active{background:rgba(37,99,235,0.2);}
+#auth{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;}
+.abox{background:rgba(255,255,255,0.04);border:1px solid rgba(37,99,235,0.25);border-radius:20px;padding:32px 28px;max-width:420px;width:100%;}
+.alogo{width:60px;height:60px;background:#2563eb;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 12px;}
+.aerr{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:8px;color:#ef4444;font-size:13px;padding:10px 13px;margin-bottom:14px;display:none;}
+.atog{text-align:center;margin-top:12px;font-size:13px;color:#94a3b8;}
+.alink{color:#3b82f6;cursor:pointer;font-weight:700;text-decoration:underline;}
+.toast{background:#10b981;border-radius:40px;bottom:28px;box-shadow:0 8px 30px rgba(0,0,0,.4);color:#fff;font-size:14px;font-weight:700;left:50%;padding:13px 28px;pointer-events:none;position:fixed;transform:translateX(-50%) translateY(80px);transition:transform .3s;z-index:9999;white-space:nowrap;}
+.toast.on{transform:translateX(-50%) translateY(0);}
+hr{border:none;border-top:1px solid rgba(37,99,235,.2);margin:14px 0;}
+#loadScreen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:16px;}
+.spin{width:44px;height:44px;border:3px solid rgba(37,99,235,0.3);border-top-color:#3b82f6;border-radius:50%;animation:sp .8s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+</style>
+</head>
+<body>
+
+<div id="loadScreen">
+  <div class="spin"></div>
+  <div style="color:#94a3b8;font-size:14px">Loading GasEdge...</div>
+</div>
+
+<div id="auth" style="display:none">
+ <div class="abox">
+  <div style="text-align:center;margin-bottom:24px">
+   <div class="alogo">🔥</div>
+   <div style="font-size:24px;font-weight:900;margin-top:8px">GasEdge LTD</div>
+   <div style="font-size:11px;color:#3b82f6;letter-spacing:2px;text-transform:uppercase;margin-top:2px">Job Management</div>
+  </div>
+  <div id="aerr" class="aerr"></div>
+  <div id="fLogin">
+   <div style="font-size:22px;font-weight:800;margin-bottom:4px">Welcome back</div>
+   <div style="font-size:13px;color:#94a3b8;margin-bottom:20px">Sign in to your account</div>
+   <div class="fld" style="margin-bottom:12px"><label>Email</label><input type="email" id="liEmail" placeholder="you@example.com"/></div>
+   <div class="fld" style="margin-bottom:18px"><label>Password</label><input type="password" id="liPass" placeholder="Your password"/></div>
+   <button class="btn bb bf" onclick="doLogin()">🔑 Sign In</button>
+   <div class="atog">No account? <span class="alink" onclick="showF('signup')">Create one</span></div>
+   <div class="atog" style="margin-top:8px"><span class="alink" onclick="showF('forgot')">Forgot password?</span></div>
+  </div>
+  <div id="fSignup" style="display:none">
+   <div style="font-size:22px;font-weight:800;margin-bottom:4px">Create account</div>
+   <div style="font-size:13px;color:#94a3b8;margin-bottom:20px">Get started with GasEdge</div>
+   <div class="fld" style="margin-bottom:12px"><label>Full Name</label><input type="text" id="suName" placeholder="John Smith"/></div>
+   <div class="fld" style="margin-bottom:12px"><label>Email</label><input type="email" id="suEmail" placeholder="you@example.com"/></div>
+   <div class="fld" style="margin-bottom:12px"><label>Password</label><input type="password" id="suPass" placeholder="Min 6 characters"/></div>
+   <div class="fld" style="margin-bottom:12px"><label>Security Question</label>
+    <select id="suQ">
+     <option value="">Select a question...</option>
+     <option>What was your first pet called?</option>
+     <option>What street did you grow up on?</option>
+     <option>What is your mother's maiden name?</option>
+     <option>What was your first car?</option>
+     <option>What primary school did you attend?</option>
+    </select>
+   </div>
+   <div class="fld" style="margin-bottom:18px"><label>Security Answer</label><input type="text" id="suA" placeholder="Your answer"/></div>
+   <button class="btn bb bf" onclick="doSignup()">🚀 Create Account</button>
+   <div class="atog">Have an account? <span class="alink" onclick="showF('login')">Sign in</span></div>
+  </div>
+  <div id="fForgot" style="display:none">
+   <div style="font-size:22px;font-weight:800;margin-bottom:4px">Reset Password</div>
+   <div style="font-size:13px;color:#94a3b8;margin-bottom:20px" id="frSubtitle">Enter your email address</div>
+
+   <!-- Step 1: Email -->
+   <div id="frStep1">
+    <div class="fld" style="margin-bottom:16px"><label>Email</label><input type="email" id="frEmail" placeholder="you@example.com"/></div>
+    <div id="frEmailErr" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:8px;color:#ef4444;font-size:13px;padding:10px 13px;margin-bottom:12px">❌ No account found with that email</div>
+    <button class="btn bb bf" onclick="frNext()">Next →</button>
+   </div>
+
+   <!-- Step 2: Security Question -->
+   <div id="frStep2" style="display:none">
+    <div style="font-size:12px;color:#94a3b8;margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:.5px">Your Security Question</div>
+    <div id="frQ" style="font-size:15px;color:#3b82f6;font-weight:700;padding:14px;background:rgba(37,99,235,0.08);border-radius:10px;border:1.5px solid rgba(37,99,235,0.3);margin-bottom:14px"></div>
+    <div class="fld" style="margin-bottom:16px"><label>Your Answer</label><input type="text" id="frA" placeholder="Type your answer"/></div>
+    <div id="frAnsErr" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:8px;color:#ef4444;font-size:13px;padding:10px 13px;margin-bottom:12px">❌ Incorrect answer — try again</div>
+    <div style="display:flex;gap:10px">
+     <button class="btn bk" onclick="frBack()">← Back</button>
+     <button class="btn bb" style="flex:1" onclick="frCheckAnswer()">Verify →</button>
+    </div>
+   </div>
+
+   <!-- Step 3: New Password -->
+   <div id="frStep3" style="display:none">
+    <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:10px;padding:14px;margin-bottom:18px;color:#10b981;font-size:14px;font-weight:700">✅ Identity verified! Set your new password.</div>
+    <div class="fld" style="margin-bottom:18px"><label>New Password</label><input type="password" id="frPass" placeholder="Min 6 characters"/></div>
+    <button class="btn bb bf" onclick="doReset()">🔑 Save New Password</button>
+   </div>
+
+   <div class="atog" style="margin-top:14px"><span class="alink" onclick="showF('login')">← Back to Sign In</span></div>
+  </div>
+ </div>
+</div>
+
+<div id="app" style="display:none">
+ <div class="hdr">
+  <div class="hdr-in">
+   <div class="logo">
+    <div class="logo-ic">🔥</div>
+    <div><div class="logo-nm">GasEdge LTD</div><div class="logo-sb">Job Management</div></div>
+   </div>
+   <div class="hdr-r">
+    <div class="usr" id="usrLbl"></div>
+    <button class="btn bk bs" onclick="doSignOut()">Sign Out</button>
+   </div>
+  </div>
+ </div>
+ <div class="nav">
+  <div class="nav-in">
+   <button class="nb on" id="nNew" onclick="showPg('new')">➕ New Job <span id="tDot" style="display:none;width:8px;height:8px;background:#10b981;border-radius:50%;display:inline-block;vertical-align:middle;margin-left:4px;animation:pulse 1.2s infinite"></span></button>
+   <button class="nb" id="nHist" onclick="showPg('hist')">📋 History</button>
+   <button class="nb" id="nCont" onclick="showPg('cont')">👥 Contacts</button>
+  </div>
+ </div>
+ <div class="main">
+  <div class="pg on" id="pgNew">
+   <div id="eBan" class="eban" style="display:none">
+    <div><div style="color:#f59e0b;font-weight:700">✏️ Editing — <span id="eBanLbl"></span></div><div style="color:#94a3b8;font-size:12px">Make changes then save</div></div>
+    <button class="btn bk bs" onclick="cancelEdit()">✕ Cancel</button>
+   </div>
+   <div class="ibadge">🧾 Invoice: <span id="invNum">GE-0001</span></div>
+   <div class="card">
+    <div class="ct">👤 Customer Details</div>
+    <button class="btn bk bf" onclick="openPick()" style="margin-bottom:14px">👥 Pick from Contacts</button>
+    <div class="g2">
+     <div class="fld"><label>Customer Name *</label><input type="text" id="cName" placeholder="John Smith"/></div>
+     <div class="fld"><label>Phone *</label><input type="tel" id="cPhone" placeholder="+44 7700 000000"/></div>
+     <div class="fld f2"><label>Address *</label><input type="text" id="cAddr" placeholder="123 High Street, London"/></div>
+     <div class="fld f2"><label>Email (optional)</label><input type="email" id="cEmail" placeholder="john@example.com"/></div>
+    </div>
+   </div>
+   <div class="card">
+    <div class="ct">🔧 Job Details</div>
+    <div class="g2">
+     <div class="fld f2"><label>Date *</label><input type="date" id="jDate"/></div>
+     <div class="fld f2"><label>Job Description *</label><textarea id="jDesc" placeholder="e.g. Annual boiler service..."></textarea></div>
+     <div class="fld f2"><label>Notes (optional)</label><textarea id="jNotes" placeholder="Extra notes..."></textarea></div>
+    </div>
+   </div>
+   <div class="card">
+    <div class="ct">💷 Price Calculator</div>
+    <div class="tmrbox">
+     <div style="font-size:12px;font-weight:700;color:#3b82f6;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px">⏱ Job Timer</div>
+     <div class="g2" style="margin-bottom:14px">
+      <div class="fld"><label>Hourly Rate (£)</label><input type="number" id="tRate" placeholder="e.g. 60" min="0" oninput="tInfo()"/></div>
+      <div class="fld"><label>Start From (£)</label><input type="number" id="tStart" placeholder="e.g. 60" min="0" oninput="tInfo()"/></div>
+     </div>
+     <div class="tmrd" id="tDisp" style="color:#fff">00:00:00</div>
+     <div class="tmri" id="tInfo"></div>
+     <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="btn bg" id="tBtnS" style="flex:1" onclick="tStart()">▶ Start Timer</button>
+      <button class="btn br" id="tBtnX" style="flex:1;display:none" onclick="tStop()">⏹ Stop</button>
+      <button class="btn bk" id="tBtnR" style="display:none" onclick="tReset()">↺ Reset</button>
+     </div>
+     <button class="btn bb bf" id="tBtnA" style="margin-top:10px;display:none" onclick="tApply()">➕ Apply to Labour Cost</button>
+    </div>
+    <div class="crow"><span class="lb">Labour</span><input type="number" id="pLab" placeholder="0.00" min="0" step="0.01" oninput="calcT()"/></div>
+    <div class="fld f2" style="margin:0 0 10px;"><input type="text" id="pLabDesc" placeholder="Labour description (optional) e.g. 3hrs boiler service..."/></div>
+    <div class="crow"><span class="lb">Parts</span><input type="number" id="pParts" placeholder="0.00" min="0" step="0.01" oninput="calcT()"/></div>
+    <div class="fld f2" style="margin:0 0 10px;"><input type="text" id="pPartsDesc" placeholder="Parts description (optional) e.g. Ideal Logic heat exchanger..."/></div>
+    <div class="crow"><span class="lb">Callout Fee</span><input type="number" id="pCall" placeholder="0.00" min="0" step="0.01" oninput="calcT()"/></div>
+    <div class="fld f2" style="margin:0 0 10px;"><input type="text" id="pCallDesc" placeholder="Callout description (optional)"/></div>
+    <label class="vrow"><input type="checkbox" id="vatCk" onchange="calcT()"/><span>Apply VAT (20%)</span></label>
+    <div class="bkdn">
+     <div class="brow" style="color:#94a3b8;border-bottom:1px solid rgba(37,99,235,.2);padding-bottom:8px;margin-bottom:6px"><span>Subtotal</span><span id="dSub">£0.00</span></div>
+     <div class="brow" id="vatLine" style="display:none;color:#f59e0b"><span>VAT (20%)</span><span id="dVat">£0.00</span></div>
+    </div>
+    <div class="tbox">
+     <div><div style="font-size:13px;font-weight:700;text-transform:uppercase">Total Job Cost</div><div style="font-size:11px;opacity:.7;margin-top:2px" id="vatNote">Excluding VAT</div></div>
+     <div class="tamt" id="dTot">£0.00</div>
+    </div>
+   </div>
+   <div class="card">
+    <div class="ct">📸 Photos <span style="font-size:11px;font-weight:400;color:#94a3b8;text-transform:none">(optional — up to 4)</span></div>
+    <div class="pgrid" id="photoGrid"></div>
+    <label class="padd" id="photoLbl">📷 Add a photo<input type="file" id="photoIn" accept="image/*" multiple style="display:none" onchange="addPhotos(this)"/></label>
+    <div id="photoCt" style="font-size:12px;color:#94a3b8;text-align:center;margin-top:6px"></div>
+   </div>
+   <div class="card">
+    <div class="ct">✍️ Signature <span style="font-size:11px;font-weight:400;color:#94a3b8;text-transform:none">(optional)</span></div>
+    <canvas id="sigCanvas" width="800" height="180"></canvas>
+    <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+     <button class="btn bk bs" onclick="clearSig()">🗑 Clear</button>
+     <span id="sigSt" style="font-size:12px;color:#10b981"></span>
+    </div>
+   </div>
+   <button class="btn bb bf" id="saveBtn" onclick="saveJob()" style="font-size:15px;border-radius:12px">💾 Save Job Record</button>
+  </div>
+  <div class="pg" id="pgHist">
+   <input type="text" id="srch" placeholder="🔍 Search jobs..." style="margin-bottom:16px" oninput="renderHist()"/>
+   <div id="histList"></div>
+  </div>
+  <div class="pg" id="pgDet">
+   <button class="btn bk bs" onclick="showPg('hist')" style="margin-bottom:16px">← Back</button>
+   <div id="detCont"></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+    <button class="btn bg" id="detInv">🧾 View Invoice</button>
+    <button class="btn by" id="detEdit">✏️ Edit</button>
+    <button class="btn br" id="detDel">🗑 Delete</button>
+   </div>
+  </div>
+  <div class="pg" id="pgCont">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+    <div><div style="font-size:22px;font-weight:800">Contacts</div><div style="font-size:13px;color:#94a3b8;margin-top:2px">Saved customers</div></div>
+    <button class="btn bb" onclick="openContModal(null)">+ Add Contact</button>
+   </div>
+   <input type="text" id="cSrch" placeholder="🔍 Search contacts..." style="margin-bottom:16px" oninput="renderCont()"/>
+   <div id="contList"></div>
+  </div>
+ </div>
+</div>
+
+<div id="ovInv" style="display:none;position:fixed;inset:0;background:#cbd5e1;z-index:900;overflow:auto;-webkit-overflow-scrolling:touch;">
+ <div id="invBody" style="font-family:system-ui,sans-serif;"></div>
+ <!-- Close button BELOW invoice so screenshots are clean -->
+ <div style="padding:28px 24px 40px;text-align:center;background:#cbd5e1;">
+  <div style="color:#64748b;font-size:12px;margin-bottom:16px;">📸 Pinch to zoom &nbsp;·&nbsp; Scroll &amp; screenshot to save</div>
+  <button onclick="closeInvoice()" style="background:#1e3a5f;border:none;color:#fff;font-size:15px;font-weight:700;padding:14px 40px;border-radius:30px;box-shadow:0 4px 16px rgba(0,0,0,0.25);cursor:pointer;letter-spacing:.5px;">✕ &nbsp;Close Invoice</button>
+ </div>
+</div>
+
+<div class="ov" id="ovPick">
+ <div class="mbox">
+  <div style="font-size:18px;font-weight:800;color:#3b82f6;margin-bottom:14px">👥 Pick a Contact</div>
+  <input type="text" id="pkSrch" placeholder="🔍 Search..." style="margin-bottom:12px" oninput="renderPick()"/>
+  <div class="mscr" id="pkList" style="min-height:60px"></div>
+  <button class="btn bk" onclick="closeOv('ovPick')" style="margin-top:14px;width:100%">✕ Cancel</button>
+ </div>
+</div>
+
+<div class="ov" id="ovCont">
+ <div class="mbox">
+  <div style="font-size:18px;font-weight:800;color:#3b82f6;margin-bottom:18px" id="contMT">Add Contact</div>
+  <div class="mscr">
+   <div class="g2">
+    <div class="fld"><label>Name *</label><input type="text" id="mCN" placeholder="John Smith"/></div>
+    <div class="fld"><label>Phone *</label><input type="tel" id="mCP" placeholder="+44 7700 000000"/></div>
+    <div class="fld f2"><label>Address</label><input type="text" id="mCA" placeholder="123 High Street"/></div>
+    <div class="fld f2"><label>Email</label><input type="email" id="mCE" placeholder="john@example.com"/></div>
+    <div class="fld f2"><label>Notes</label><input type="text" id="mCNt" placeholder="e.g. Boiler in loft..."/></div>
+   </div>
+  </div>
+  <div style="display:flex;gap:10px;margin-top:18px">
+   <button class="btn bb" onclick="saveContact()" style="flex:1">💾 Save</button>
+   <button class="btn bk" onclick="closeOv('ovCont')">Cancel</button>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function g(id){return document.getElementById(id);}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fm(n){return'£'+(parseFloat(n)||0).toFixed(2);}
+function fd(d){if(!d)return'—';var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
+function p2(n){return String(n).padStart(2,'0');}
+function today(){return new Date().toISOString().split('T')[0];}
+function toast(msg,col){var t=g('toast');t.textContent=msg;t.style.background=col||'#10b981';t.classList.add('on');setTimeout(function(){t.classList.remove('on');},2800);}
+function aerr(msg){g('aerr').textContent=msg;g('aerr').style.display='block';}
+function clrErr(){g('aerr').style.display='none';}
+function closeOv(id){g(id).classList.remove('on');}
+
+// Storage - tries IndexedDB first, falls back to memory
+var IDB=null, MEM={};
+function openDB(cb){
+  if(IDB){cb();return;}
+  try{
+    var r=indexedDB.open('GasEdgeDB',1);
+    r.onupgradeneeded=function(e){e.target.result.createObjectStore('s');};
+    r.onsuccess=function(e){IDB=e.target.result;cb();};
+    r.onerror=function(){cb();};
+  }catch(e){cb();}
+}
+function dbGet(k,cb){
+  if(!IDB){cb(MEM[k]||null);return;}
+  try{var r=IDB.transaction('s','readonly').objectStore('s').get(k);r.onsuccess=function(){cb(r.result||null);};r.onerror=function(){cb(MEM[k]||null);};}
+  catch(e){cb(MEM[k]||null);}
+}
+function dbSet(k,v,cb){
+  MEM[k]=v;
+  if(!IDB){if(cb)cb();return;}
+  try{var tx=IDB.transaction('s','readwrite');tx.objectStore('s').put(v,k);tx.oncomplete=function(){if(cb)cb();};tx.onerror=function(){if(cb)cb();};}
+  catch(e){if(cb)cb();}
+}
+function dbDel(k,cb){
+  delete MEM[k];
+  if(!IDB){if(cb)cb();return;}
+  try{var tx=IDB.transaction('s','readwrite');tx.objectStore('s').delete(k);tx.oncomplete=function(){if(cb)cb();};tx.onerror=function(){if(cb)cb();};}
+  catch(e){if(cb)cb();}
+}
+
+var CU=null,jobs=[],conts=[],editJobId=null,editContId=null,photos=[];
+var tSecs=0,tRunning=false,tIv=null,tStartedAt=null,tBaseS=0;
+
+function tGetSecs(){
+  if(!tRunning) return tSecs;
+  return tBaseS + Math.floor((Date.now() - tStartedAt) / 1000);
+}
+var sigCtx,sigDrw=false,sigLX=0,sigLY=0;
+function uk(t){return 'u_'+(CU?CU.email.replace(/[^a-z0-9]/gi,'_'):'x')+'_'+t;}
+
+// AUTH
+function showF(w){
+  clrErr();
+  g('fLogin').style.display=w==='login'?'block':'none';
+  g('fSignup').style.display=w==='signup'?'block':'none';
+  g('fForgot').style.display=w==='forgot'?'block':'none';
+  if(w==='forgot'){
+    g('frEmail').value='';
+    g('frA')?g('frA').value='':'';
+    g('frEmailErr').style.display='none';
+    g('frStep1').style.display='block';
+    g('frStep2').style.display='none';
+    g('frStep3').style.display='none';
+    g('frSubtitle').textContent='Enter your email address';
+  }
+}
+function frNext(){
+  var em=g('frEmail').value.trim().toLowerCase();
+  g('frEmailErr').style.display='none';
+  if(!em){g('frEmailErr').textContent='❌ Please enter your email';g('frEmailErr').style.display='block';return;}
+  dbGet('users',function(users){
+    users=users||{};
+    if(!users[em]||!users[em].q){
+      g('frEmailErr').textContent='❌ No account found with that email';
+      g('frEmailErr').style.display='block';
+      return;
+    }
+    g('frQ').textContent=users[em].q;
+    g('frA').value='';
+    g('frAnsErr').style.display='none';
+    g('frStep1').style.display='none';
+    g('frStep2').style.display='block';
+    g('frSubtitle').textContent='Answer your security question';
+  });
+}
+function frBack(){
+  g('frStep2').style.display='none';
+  g('frStep1').style.display='block';
+  g('frSubtitle').textContent='Enter your email address';
+  g('frEmailErr').style.display='none';
+}
+function frCheckAnswer(){
+  var em=g('frEmail').value.trim().toLowerCase();
+  var an=g('frA').value.trim().toLowerCase();
+  g('frAnsErr').style.display='none';
+  if(!an){g('frAnsErr').textContent='❌ Please enter your answer';g('frAnsErr').style.display='block';return;}
+  dbGet('users',function(users){
+    users=users||{};
+    if(!users[em]||users[em].a!==an){
+      g('frAnsErr').style.display='block';
+      return;
+    }
+    g('frStep2').style.display='none';
+    g('frStep3').style.display='block';
+    g('frSubtitle').textContent='Almost done!';
+  });
+}
+function doReset(){
+  var em=g('frEmail').value.trim().toLowerCase();
+  var pw=g('frPass').value;
+  if(!pw||pw.length<6){aerr('Password must be at least 6 characters');return;}
+  dbGet('users',function(users){
+    users=users||{};
+    users[em].pw=btoa(pw);
+    dbSet('users',users,function(){
+      toast('✅ Password changed! Please sign in');
+      showF('login');
+      g('liEmail').value=em;
+    });
+  });
+}
+function doLogin(){
+  var em=g('liEmail').value.trim().toLowerCase(),pw=g('liPass').value;
+  if(!em||!pw){aerr('Please enter your email and password');return;}
+  dbGet('users',function(users){
+    users=users||{};
+    if(!users[em]){aerr('No account found with that email');return;}
+    if(users[em].pw!==btoa(pw)){aerr('Incorrect password');return;}
+    CU={email:em,name:users[em].name};
+    dbSet('session',CU);
+    loadAndLaunch();
+  });
+}
+function doSignup(){
+  var nm=g('suName').value.trim(),em=g('suEmail').value.trim().toLowerCase(),pw=g('suPass').value,q=g('suQ').value,an=g('suA').value.trim().toLowerCase();
+  if(!nm||!em||!pw){aerr('Please fill in all fields');return;}
+  if(pw.length<6){aerr('Password must be 6+ characters');return;}
+  if(!/\S+@\S+\.\S+/.test(em)){aerr('Enter a valid email');return;}
+  if(!q){aerr('Please select a security question');return;}
+  if(!an){aerr('Please enter a security answer');return;}
+  dbGet('users',function(users){
+    users=users||{};
+    if(users[em]){aerr('Account already exists — please sign in');return;}
+    users[em]={name:nm,pw:btoa(pw),q:q,a:an};
+    dbSet('users',users,function(){
+      CU={email:em,name:nm};
+      dbSet('session',CU,function(){loadAndLaunch();toast('Welcome, '+nm+'! 🎉');});
+    });
+  });
+}
+function doSignOut(){
+  dbDel('session');
+  CU=null;jobs=[];conts=[];
+  g('app').style.display='none';
+  g('auth').style.display='flex';
+  showF('login');
+  g('liEmail').value='';g('liPass').value='';
+}
+
+// LAUNCH
+function loadAndLaunch(){
+  dbGet(uk('jobs'),function(j){
+    jobs=j||[];
+    dbGet(uk('conts'),function(c){
+      conts=c||[];
+      g('loadScreen').style.display='none';
+      g('auth').style.display='none';
+      g('app').style.display='block';
+      g('usrLbl').textContent=CU.name||CU.email;
+      g('jDate').value=today();
+      updateInv();renderHist();renderCont();initSig();
+      // Restore timer if it was running
+      loadTimerState(function(ts){
+        if(!ts)return;
+        if(ts.rate)g('tRate').value=ts.rate;
+        if(ts.startFrom)g('tStart').value=ts.startFrom;
+        if(ts.running&&ts.startedAt){
+          tStartedAt=ts.startedAt;
+          tBaseS=ts.baseS||0;
+          tSecs=tGetSecs();
+          tRunning=true;
+          g('tBtnS').style.display='none';g('tBtnX').style.display='flex';g('tBtnR').style.display='none';g('tBtnA').style.display='none';
+          tIv=setInterval(function(){tSecs=tGetSecs();tDispF();tInfo();},1000);
+          tDispF();tInfo();
+          toast('⏱ Timer still running!','#f59e0b');
+        } else if(ts.baseS>0){
+          tSecs=ts.baseS;tBaseS=ts.baseS;
+          g('tBtnS').style.display='flex';g('tBtnS').textContent='▶ Resume';
+          g('tBtnR').style.display='flex';g('tBtnA').style.display='flex';
+          tDispF();tInfo();
+        }
+      });
+    });
+  });
+}
+
+// PAGES
+function showPg(n){
+  ['pgNew','pgHist','pgDet','pgCont'].forEach(function(p){g(p).classList.remove('on');});
+  ['nNew','nHist','nCont'].forEach(function(x){g(x).classList.remove('on');});
+  if(n==='new'){g('pgNew').classList.add('on');g('nNew').classList.add('on');}
+  if(n==='hist'){g('pgHist').classList.add('on');g('nHist').classList.add('on');renderHist();}
+  if(n==='det'){g('pgDet').classList.add('on');g('nHist').classList.add('on');}
+  if(n==='cont'){g('pgCont').classList.add('on');g('nCont').classList.add('on');renderCont();}
+}
+function updateInv(){
+  if(editJobId)return;
+  var mx=0;jobs.forEach(function(j){var m=j.inv&&j.inv.match(/GE-(\d+)/);if(m)mx=Math.max(mx,parseInt(m[1]));});
+  g('invNum').textContent='GE-'+String(mx+1).padStart(4,'0');
+}
+function calcT(){
+  var l=parseFloat(g('pLab').value)||0,p=parseFloat(g('pParts').value)||0,c=parseFloat(g('pCall').value)||0;
+  var sub=l+p+c,von=g('vatCk').checked,vat=von?Math.round(sub*.2*100)/100:0,tot=Math.round((sub+vat)*100)/100;
+  g('dSub').textContent=fm(sub);g('dVat').textContent=fm(vat);
+  g('vatLine').style.display=von?'flex':'none';g('dTot').textContent=fm(tot);
+  g('vatNote').textContent=von?'Including 20% VAT':'Excluding VAT';
+}
+function saveTimerState(){
+  // Use localStorage for timer - it writes SYNCHRONOUSLY so survives instant app kill
+  try{
+    localStorage.setItem('ge_timer',JSON.stringify({
+      running:tRunning,
+      startedAt:tStartedAt,
+      baseS:tBaseS,
+      rate:g('tRate').value,
+      startFrom:g('tStart').value
+    }));
+  }catch(e){}
+}
+function clearTimerState(){
+  try{localStorage.removeItem('ge_timer');}catch(e){}
+}
+function loadTimerState(cb){
+  try{
+    var v=localStorage.getItem('ge_timer');
+    cb(v?JSON.parse(v):null);
+  }catch(e){cb(null);}
+}
+function tStart(){
+  if(tRunning)return;
+  tRunning=true;
+  tStartedAt=Date.now();
+  tBaseS=tSecs;
+  g('tBtnS').style.display='none';g('tBtnX').style.display='flex';g('tBtnR').style.display='none';g('tBtnA').style.display='none';
+  tIv=setInterval(function(){tSecs=tGetSecs();tDispF();tInfo();},1000);
+  saveTimerState();
+}
+function tStop(){
+  if(!tRunning)return;
+  tSecs=tGetSecs();
+  tRunning=false;clearInterval(tIv);
+  g('tBtnX').style.display='none';g('tBtnS').style.display='flex';g('tBtnS').textContent='▶ Resume';g('tBtnR').style.display='flex';
+  if(tSecs>0)g('tBtnA').style.display='flex';
+  tDispF();tInfo();
+  saveTimerState();
+}
+function tReset(){
+  tRunning=false;clearInterval(tIv);tSecs=0;tBaseS=0;tStartedAt=null;tDispF();tInfo();
+  g('tBtnS').style.display='flex';g('tBtnS').textContent='▶ Start Timer';
+  g('tBtnX').style.display='none';g('tBtnR').style.display='none';g('tBtnA').style.display='none';g('tDisp').style.color='#fff';
+  clearTimerState();
+}
+function tApply(){
+  var cur=tGetSecs();
+  var rate=parseFloat(g('tRate').value)||0,st=parseFloat(g('tStart').value)||0;
+  if(rate<=0&&st<=0){toast('Enter a rate or start amount first','#ef4444');return;}
+  var earned=st+(rate*Math.floor(cur/3600));
+  g('pLab').value=earned.toFixed(0);calcT();toast('Labour £'+earned.toFixed(0)+' applied!');
+}
+function tDispF(){
+  var cur=tGetSecs();
+  var h=Math.floor(cur/3600),m=Math.floor((cur%3600)/60),s=cur%60;
+  g('tDisp').textContent=p2(h)+':'+p2(m)+':'+p2(s);
+  g('tDisp').style.color=tRunning?'#10b981':(cur>0?'#f59e0b':'#fff');
+  g('tDot').style.display=tRunning?'inline-block':'none';
+}
+function tInfo(){
+  var cur=tGetSecs();
+  var rate=parseFloat(g('tRate').value)||0,st=parseFloat(g('tStart').value)||0,hrs=Math.floor(cur/3600);
+  if(cur===0&&rate===0&&st===0){g('tInfo').textContent='';return;}
+  if(hrs===0){g('tInfo').textContent='First hour not yet complete';return;}
+  g('tInfo').textContent=hrs+' hr'+(hrs!==1?'s':'')+' @ £'+rate+'/hr = £'+(st+(rate*hrs)).toFixed(0);
+}
+// Sync timer display when coming back from background
+document.addEventListener('visibilitychange',function(){
+  if(!document.hidden&&tRunning){tSecs=tGetSecs();tDispF();tInfo();}
+});
+function initSig(){
+  var cv=g('sigCanvas');sigCtx=cv.getContext('2d');
+  sigCtx.strokeStyle='#60a5fa';sigCtx.lineWidth=2.5;sigCtx.lineCap='round';sigCtx.lineJoin='round';
+  function pos(e){var r=cv.getBoundingClientRect(),sx=cv.width/r.width,sy=cv.height/r.height,src=e.touches?e.touches[0]:e;return[(src.clientX-r.left)*sx,(src.clientY-r.top)*sy];}
+  cv.addEventListener('mousedown',function(e){sigDrw=true;var p=pos(e);sigLX=p[0];sigLY=p[1];});
+  cv.addEventListener('mousemove',function(e){if(!sigDrw)return;var p=pos(e);sigCtx.beginPath();sigCtx.moveTo(sigLX,sigLY);sigCtx.lineTo(p[0],p[1]);sigCtx.stroke();sigLX=p[0];sigLY=p[1];g('sigSt').textContent='✅ Captured';});
+  cv.addEventListener('mouseup',function(){sigDrw=false;});cv.addEventListener('mouseleave',function(){sigDrw=false;});
+  cv.addEventListener('touchstart',function(e){e.preventDefault();sigDrw=true;var p=pos(e);sigLX=p[0];sigLY=p[1];},{passive:false});
+  cv.addEventListener('touchmove',function(e){e.preventDefault();if(!sigDrw)return;var p=pos(e);sigCtx.beginPath();sigCtx.moveTo(sigLX,sigLY);sigCtx.lineTo(p[0],p[1]);sigCtx.stroke();sigLX=p[0];sigLY=p[1];g('sigSt').textContent='✅ Captured';},{passive:false});
+  cv.addEventListener('touchend',function(){sigDrw=false;});
+}
+function clearSig(){sigCtx.clearRect(0,0,800,180);g('sigSt').textContent='';}
+function hasSig(){var d=sigCtx.getImageData(0,0,800,180).data;for(var i=3;i<d.length;i+=4)if(d[i]>0)return true;return false;}
+function getSig(){return hasSig()?g('sigCanvas').toDataURL():null;}
+function loadSig(data){clearSig();if(!data)return;var img=new Image();img.onload=function(){sigCtx.drawImage(img,0,0,800,180);g('sigSt').textContent='✅ Captured';};img.src=data;}
+function addPhotos(inp){
+  Array.from(inp.files).slice(0,4-photos.length).forEach(function(f){var r=new FileReader();r.onload=function(e){photos.push(e.target.result);renderPhotos();};r.readAsDataURL(f);});inp.value='';
+}
+function renderPhotos(){
+  g('photoGrid').innerHTML=photos.map(function(src,i){return'<div class="pitem"><img src="'+src+'"/><button class="rp" onclick="rmPhoto('+i+')">✕</button></div>';}).join('');
+  g('photoLbl').style.display=photos.length>=4?'none':'flex';
+  g('photoCt').textContent=photos.length?photos.length+'/4 photos':'';
+}
+function rmPhoto(i){photos.splice(i,1);renderPhotos();}
+function saveJob(){
+  var nm=g('cName').value.trim(),ad=g('cAddr').value.trim(),ds=g('jDesc').value.trim(),dt=g('jDate').value;
+  if(!nm||!ad||!ds||!dt){toast('Fill in all required fields','#ef4444');return;}
+  var l=parseFloat(g('pLab').value)||0,p=parseFloat(g('pParts').value)||0,c=parseFloat(g('pCall').value)||0;
+  var von=g('vatCk').checked,sub=l+p+c,vat=von?Math.round(sub*.2*100)/100:0,tot=Math.round((sub+vat)*100)/100;
+  var ex=editJobId?jobs.find(function(j){return j.id===editJobId;}):null;
+  var inv=ex?ex.inv:g('invNum').textContent;
+  var job={id:editJobId||Date.now(),inv:inv,name:nm,phone:g('cPhone').value.trim(),addr:ad,email:g('cEmail').value.trim(),date:dt,desc:ds,notes:g('jNotes').value.trim(),lab:l,labDesc:g('pLabDesc').value.trim(),parts:p,partsDesc:g('pPartsDesc').value.trim(),call:c,callDesc:g('pCallDesc').value.trim(),von:von,vat:vat,sub:sub,tot:tot,sig:getSig(),photos:photos.slice(),ts:ex?ex.ts:Date.now()};
+  if(editJobId){jobs=jobs.map(function(j){return j.id===editJobId?job:j;});}else{jobs.unshift(job);}
+  dbSet(uk('jobs'),jobs);
+  toast(ex?'Job updated — '+inv:'Job saved — '+inv,ex?'#f59e0b':undefined);
+  cancelEdit();resetForm();showPg('hist');
+}
+function resetForm(){
+  ['cName','cPhone','cAddr','cEmail','jDate','jDesc','jNotes','pLab','pLabDesc','pParts','pPartsDesc','pCall','pCallDesc','tRate','tStart'].forEach(function(id){g(id).value=id==='jDate'?today():'';});
+  g('vatCk').checked=false;calcT();clearSig();photos=[];renderPhotos();tReset();updateInv();
+}
+function cancelEdit(){editJobId=null;g('eBan').style.display='none';g('saveBtn').textContent='💾 Save Job Record';updateInv();}
+function startEdit(job){
+  editJobId=job.id;
+  g('cName').value=job.name||'';g('cPhone').value=job.phone||'';g('cAddr').value=job.addr||'';g('cEmail').value=job.email||'';
+  g('jDate').value=job.date||today();g('jDesc').value=job.desc||'';g('jNotes').value=job.notes||'';
+  g('pLab').value=job.lab||'';g('pLabDesc').value=job.labDesc||'';g('pParts').value=job.parts||'';g('pPartsDesc').value=job.partsDesc||'';g('pCall').value=job.call||'';g('pCallDesc').value=job.callDesc||'';
+  g('vatCk').checked=job.von||false;calcT();photos=job.photos?job.photos.slice():[]; renderPhotos();loadSig(job.sig);
+  g('invNum').textContent=job.inv;g('eBanLbl').textContent=job.inv;g('eBan').style.display='flex';g('saveBtn').textContent='💾 Update Job';
+  tReset();showPg('new');window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderHist(){
+  var q=(g('srch').value||'').toLowerCase();
+  var f=jobs.filter(function(j){return(j.name||'').toLowerCase().includes(q)||(j.addr||'').toLowerCase().includes(q)||(j.desc||'').toLowerCase().includes(q);});
+  if(!f.length){g('histList').innerHTML='<div style="text-align:center;padding:60px 20px;color:#94a3b8"><div style="font-size:48px;margin-bottom:14px">📋</div><div style="font-size:18px;font-weight:700;color:#e8eef8">'+(jobs.length?'No results':'No jobs yet')+'</div></div>';return;}
+  g('histList').innerHTML='<div style="font-size:12px;color:#94a3b8;margin-bottom:12px">'+f.length+' job'+(f.length!==1?'s':'')+'</div>'+f.map(function(j){
+    return'<div class="jcard" onclick="showDet('+j.id+')"><div style="display:flex;justify-content:space-between;gap:10px"><div><div style="font-size:16px;font-weight:700">'+esc(j.name)+'</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">📍 '+esc(j.addr)+' · 📅 '+fd(j.date)+'</div><div style="font-size:13px;margin-top:5px;opacity:.8">'+esc((j.desc||'').substring(0,80))+'</div></div><div style="text-align:right;flex-shrink:0"><div style="font-size:22px;font-weight:800;color:#3b82f6;font-family:monospace">'+fm(j.tot)+'</div><div style="margin-top:4px"><span class="jbadge">'+esc(j.inv)+'</span>'+(j.von?'<span style="color:#f59e0b;font-size:10px;font-weight:700;margin-left:4px">+VAT</span>':'')+'</div></div></div></div>';
+  }).join('');
+}
+function showDet(id){
+  var j=jobs.find(function(x){return x.id===id;});if(!j)return;
+  var h='<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px"><div><div style="font-size:20px;font-weight:800">'+esc(j.name)+'</div><div style="color:#94a3b8;font-size:13px;margin-top:2px">'+esc(j.inv)+' · '+fd(j.date)+'</div></div><div style="text-align:right"><div style="font-size:26px;font-weight:800;color:#3b82f6;font-family:monospace">'+fm(j.tot)+'</div>'+(j.von?'<div style="font-size:11px;color:#f59e0b">inc. VAT</div>':'')+'</div></div>';
+  [['Date',fd(j.date)],['Address',j.addr],['Phone',j.phone],['Email',j.email],['Job',j.desc],['Notes',j.notes]].forEach(function(r){if(r[1])h+='<div class="drow"><span class="dlbl">'+r[0]+'</span><span style="font-size:14px">'+esc(r[1])+'</span></div>';});
+  h+='<hr/>';
+  [['Labour',j.lab],['Parts',j.parts],['Callout',j.call],['Subtotal',j.sub]].forEach(function(r){h+='<div style="display:flex;justify-content:space-between;font-size:14px;padding:4px 0;color:#94a3b8"><span>'+r[0]+'</span><span>'+fm(r[1])+'</span></div>';});
+  if(j.von)h+='<div style="display:flex;justify-content:space-between;font-size:14px;padding:4px 0;color:#f59e0b"><span>VAT (20%)</span><span>'+fm(j.vat)+'</span></div>';
+  h+='<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800;color:#3b82f6;margin-top:8px"><span>TOTAL</span><span>'+fm(j.tot)+'</span></div>';
+  if(j.sig)h+='<hr/><div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;margin-bottom:8px">Signature</div><img src="'+j.sig+'" style="max-width:220px;border-radius:8px;background:#fff;padding:4px"/>';
+  if(j.photos&&j.photos.length){h+='<hr/><div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;margin-bottom:8px">Photos</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';j.photos.forEach(function(s){h+='<img src="'+s+'" style="width:100%;border-radius:8px;aspect-ratio:4/3;object-fit:cover"/>';});h+='</div>';}
+  h+='</div>';
+  g('detCont').innerHTML=h;
+  g('detInv').onclick=function(){showInvoice(j);};
+  g('detEdit').onclick=function(){startEdit(j);};
+  g('detDel').onclick=function(){jobs=jobs.filter(function(x){return x.id!==j.id;});dbSet(uk('jobs'),jobs);toast('Job deleted','#ef4444');showPg('hist');};
+  showPg('det');
+}
+function showInvoice(j){
+  var h='<div style="background:#fff;max-width:600px;margin:0 auto;box-shadow:0 4px 24px rgba(0,0,0,0.15);">';
+
+  // ── Header ──
+  h+='<div style="background:#1e3a5f;padding:28px 28px 22px;">';
+  h+='<div style="display:flex;justify-content:space-between;align-items:flex-start;">';
+  h+='<div>';
+  h+='<div style="color:#fff;font-size:26px;font-weight:900;letter-spacing:.5px;">GasEdge LTD</div>';
+  h+='<div style="color:#93c5fd;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-top:3px;">Gas Engineering Services</div>';
+  h+='</div>';
+  h+='<div style="text-align:right;">';
+  h+='<div style="color:#60a5fa;font-size:20px;font-weight:900;letter-spacing:2px;">INVOICE</div>';
+  h+='<div style="color:#fff;font-size:15px;font-weight:700;margin-top:4px;">'+esc(j.inv)+'</div>';
+  h+='<div style="color:#93c5fd;font-size:12px;margin-top:3px;">'+fd(j.date)+'</div>';
+  h+='</div></div></div>';
+  h+='<div style="height:4px;background:linear-gradient(to right,#2563eb,#60a5fa,#2563eb);"></div>';
+
+  // ── Bill To + Details ──
+  h+='<div style="background:#fff;padding:24px 28px;display:grid;grid-template-columns:1fr 1fr;gap:20px;border-bottom:1px solid #e5e7eb;">';
+  h+='<div>';
+  h+='<div style="font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;">Bill To</div>';
+  h+='<div style="font-size:15px;font-weight:800;color:#111;margin-bottom:6px;">'+esc(j.name)+'</div>';
+  if(j.addr)h+='<div style="font-size:13px;color:#374151;line-height:1.7;margin-bottom:3px;">'+esc(j.addr)+'</div>';
+  if(j.phone)h+='<div style="font-size:13px;color:#374151;margin-top:3px;">'+esc(j.phone)+'</div>';
+  if(j.email)h+='<div style="font-size:13px;color:#374151;margin-top:2px;">'+esc(j.email)+'</div>';
+  h+='</div>';
+  h+='<div>';
+  h+='<div style="font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;">Invoice Info</div>';
+  h+='<div style="font-size:13px;color:#374151;margin-bottom:5px;"><span style="color:#94a3b8;">Number:</span> <strong>'+esc(j.inv)+'</strong></div>';
+  h+='<div style="font-size:13px;color:#374151;margin-bottom:5px;"><span style="color:#94a3b8;">Date:</span> <strong>'+fd(j.date)+'</strong></div>';
+  h+='<div style="font-size:13px;color:#374151;"><span style="color:#94a3b8;">Status:</span> <span style="background:#dcfce7;color:#166534;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;">ISSUED</span></div>';
+  h+='</div></div>';
+
+  // ── Work Carried Out ──
+  h+='<div style="background:#f8fafc;padding:20px 28px;border-bottom:1px solid #e5e7eb;">';
+  h+='<div style="font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;">Work Carried Out</div>';
+  h+='<div style="font-size:14px;color:#111;line-height:1.8;white-space:pre-wrap;word-break:break-word;">'+esc(j.desc)+'</div>';
+  if(j.notes)h+='<div style="font-size:13px;color:#64748b;margin-top:12px;line-height:1.7;padding-top:12px;border-top:1px dashed #cbd5e1;word-break:break-word;">'+esc(j.notes)+'</div>';
+  h+='</div>';
+
+  // ── Line Items ──
+  h+='<div style="background:#fff;padding:20px 28px;">';
+  h+='<div style="font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;">Breakdown</div>';
+  h+='<table style="width:100%;border-collapse:collapse;">';
+  h+='<thead><tr style="background:#1e3a5f;">';
+  h+='<th style="text-align:left;padding:10px 14px;font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.5px;border-radius:4px 0 0 4px;">Item</th>';
+  h+='<th style="text-align:right;padding:10px 14px;font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;border-radius:0 4px 4px 0;">Amount</th>';
+  h+='</tr></thead><tbody>';
+  if(j.lab>0){
+    h+='<tr style="border-bottom:1px solid #f1f5f9;">';
+    h+='<td style="padding:14px 14px;"><div style="font-size:14px;font-weight:600;color:#111;">Labour</div>'+(j.labDesc?'<div style="font-size:12px;color:#64748b;margin-top:3px;line-height:1.5;">'+esc(j.labDesc)+'</div>':'')+'</td>';
+    h+='<td style="padding:14px 14px;text-align:right;font-size:14px;font-weight:700;color:#1e3a5f;vertical-align:top;">'+fm(j.lab)+'</td>';
+    h+='</tr>';
+  }
+  if(j.parts>0){
+    h+='<tr style="border-bottom:1px solid #f1f5f9;">';
+    h+='<td style="padding:14px 14px;"><div style="font-size:14px;font-weight:600;color:#111;">Parts &amp; Materials</div>'+(j.partsDesc?'<div style="font-size:12px;color:#64748b;margin-top:3px;line-height:1.5;">'+esc(j.partsDesc)+'</div>':'')+'</td>';
+    h+='<td style="padding:14px 14px;text-align:right;font-size:14px;font-weight:700;color:#1e3a5f;vertical-align:top;">'+fm(j.parts)+'</td>';
+    h+='</tr>';
+  }
+  if(j.call>0){
+    h+='<tr style="border-bottom:1px solid #f1f5f9;">';
+    h+='<td style="padding:14px 14px;"><div style="font-size:14px;font-weight:600;color:#111;">Callout Fee</div>'+(j.callDesc?'<div style="font-size:12px;color:#64748b;margin-top:3px;line-height:1.5;">'+esc(j.callDesc)+'</div>':'')+'</td>';
+    h+='<td style="padding:14px 14px;text-align:right;font-size:14px;font-weight:700;color:#1e3a5f;vertical-align:top;">'+fm(j.call)+'</td>';
+    h+='</tr>';
+  }
+  h+='</tbody></table>';
+
+  // ── Totals ──
+  h+='<div style="margin-top:18px;padding-top:14px;border-top:1px solid #e5e7eb;">';
+  h+='<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px;color:#64748b;"><span>Subtotal</span><span>'+fm(j.sub)+'</span></div>';
+  if(j.von)h+='<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px;color:#92400e;"><span>VAT (20%)</span><span>'+fm(j.vat)+'</span></div>';
+  h+='<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:14px 16px;background:#1e3a5f;border-radius:10px;">';
+  h+='<span style="font-size:16px;font-weight:800;color:#fff;">TOTAL DUE</span>';
+  h+='<span style="font-size:22px;font-weight:900;color:#60a5fa;">'+fm(j.tot)+'</span>';
+  h+='</div></div></div>';
+
+  // ── Signature ──
+  if(j.sig){
+    h+='<div style="background:#f8fafc;padding:20px 28px;border-top:1px solid #e5e7eb;">';
+    h+='<div style="font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;">Customer Signature</div>';
+    h+='<img src="'+j.sig+'" style="max-width:220px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;padding:6px;display:block;"/>';
+    h+='</div>';
+  }
+
+  // ── Footer ──
+  h+='<div style="background:#1e3a5f;padding:20px 28px;text-align:center;">';
+  h+='<div style="color:#93c5fd;font-size:13px;font-weight:700;margin-bottom:4px;">GasEdge LTD</div>';
+  h+='<div style="color:rgba(255,255,255,0.5);font-size:11px;">Thank you for choosing GasEdge LTD</div>';
+  h+='</div>';
+
+  h+='</div>'; // end white card
+
+  g('invBody').innerHTML=h;
+  g('ovInv').style.display='block';
+  g('ovInv').scrollTop=0;
+}
+function closeInvoice(){
+  g('ovInv').style.display='none';
+  // Reset zoom back to normal
+  var mv=document.querySelector('meta[name=viewport]');
+  mv.content='width=device-width, initial-scale=1.0, user-scalable=yes';
+}
+function openContModal(cont){
+  editContId=cont?cont.id:null;
+  g('contMT').textContent=cont?'Edit Contact':'Add Contact';
+  g('mCN').value=cont?cont.name:'';g('mCP').value=cont?cont.phone:'';
+  g('mCA').value=cont?cont.addr:'';g('mCE').value=cont?cont.email:'';g('mCNt').value=cont?cont.notes:'';
+  g('ovCont').classList.add('on');
+}
+function saveContact(){
+  var nm=g('mCN').value.trim(),ph=g('mCP').value.trim();
+  if(!nm||!ph){toast('Name and phone are required','#ef4444');return;}
+  var c={id:editContId||Date.now(),name:nm,phone:ph,addr:g('mCA').value.trim(),email:g('mCE').value.trim(),notes:g('mCNt').value.trim()};
+  if(editContId){conts=conts.map(function(x){return x.id===editContId?c:x;});}else{conts.unshift(c);}
+  dbSet(uk('conts'),conts);toast(editContId?'Contact updated':'Contact saved');closeOv('ovCont');renderCont();
+}
+function delCont(id){
+  conts=conts.filter(function(c){return c.id!==id;});
+  dbSet(uk('conts'),conts);toast('Contact deleted','#ef4444');renderCont();
+}
+function renderCont(){
+  var q=(g('cSrch').value||'').toLowerCase();
+  var f=conts.filter(function(c){return c.name.toLowerCase().includes(q)||(c.phone||'').includes(q)||(c.addr||'').toLowerCase().includes(q);});
+  if(!f.length){g('contList').innerHTML='<div style="text-align:center;padding:50px 20px;color:#94a3b8"><div style="font-size:44px;margin-bottom:12px">👥</div><div style="font-size:17px;font-weight:700;color:#e8eef8;margin-bottom:5px">'+(conts.length?'No results':'No contacts yet')+'</div></div>';return;}
+  g('contList').innerHTML=f.map(function(c){
+    return'<div class="ccard"><div><div style="font-size:16px;font-weight:700">'+esc(c.name)+'</div><div style="font-size:13px;color:#94a3b8;margin-top:3px">📞 '+esc(c.phone)+(c.addr?' · 📍 '+esc(c.addr):'')+'</div>'+(c.email?'<div style="font-size:12px;color:#94a3b8;margin-top:2px">✉️ '+esc(c.email)+'</div>':'')+(c.notes?'<div style="font-size:12px;color:#3b82f6;margin-top:4px;font-style:italic">'+esc(c.notes)+'</div>':'')+'</div><div style="display:flex;gap:8px;flex-shrink:0"><button class="btn by bs" onclick="openContModal(conts.find(function(x){return x.id==='+c.id+';}))">✏️</button><button class="btn br bs" onclick="delCont('+c.id+')">🗑</button></div></div>';
+  }).join('');
+}
+function openPick(){
+  if(!conts.length){toast('No contacts yet','#f59e0b');return;}
+  g('pkSrch').value='';renderPick();g('ovPick').classList.add('on');
+}
+function renderPick(){
+  var q=(g('pkSrch').value||'').toLowerCase();
+  var f=conts.filter(function(c){return c.name.toLowerCase().includes(q)||(c.phone||'').includes(q)||(c.addr||'').toLowerCase().includes(q);});
+  if(!f.length){g('pkList').innerHTML='<div style="text-align:center;padding:20px;color:#94a3b8">No contacts found</div>';return;}
+  g('pkList').innerHTML=f.map(function(c){
+    return'<div class="pki" onclick="pickCont('+c.id+')"><div style="font-size:15px;font-weight:700">'+esc(c.name)+'</div><div style="font-size:13px;color:#94a3b8;margin-top:3px">📞 '+esc(c.phone)+(c.addr?' · 📍 '+esc(c.addr):'')+'</div></div>';
+  }).join('');
+}
+function pickCont(id){
+  var c=conts.find(function(x){return x.id===id;});if(!c)return;
+  g('cName').value=c.name||'';g('cPhone').value=c.phone||'';g('cAddr').value=c.addr||'';g('cEmail').value=c.email||'';
+  closeOv('ovPick');toast('✅ '+c.name+' loaded!');
+}
+
+// BOOT
+openDB(function(){
+  dbGet('session',function(sess){
+    if(sess&&sess.email){CU=sess;loadAndLaunch();}
+    else{g('loadScreen').style.display='none';g('auth').style.display='flex';}
+  });
+});
+</script>
+</body>
+</html>
